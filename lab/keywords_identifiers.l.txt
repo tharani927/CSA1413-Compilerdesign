@@ -1,0 +1,27 @@
+%{
+#include <stdio.h>
+int k=0,i=0;
+%}
+
+%%
+"stdio.h"                    ;
+include|void|main|int|printf  {k++; printf("%s is Keyword\n",yytext);}
+[a-zA-Z]+                    {i++; printf("%s is Identifier\n",yytext);}
+\"[^\"]*\"                   ;
+.|\n                         ;
+%%
+
+int main()
+{
+    yyin=fopen("sample.c","r");
+    yylex();
+
+    printf("Keywords=%d\n",k);
+    printf("Identifiers=%d\n",i);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}

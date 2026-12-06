@@ -1,0 +1,23 @@
+%{
+#include <stdio.h>
+int c=0;
+%}
+
+%%
+"<"[^>]*">"    {c++; printf("%s\n",yytext);}
+.|\n           ;
+%%
+
+int main()
+{
+    yyin=fopen("sample.html","r");
+    yylex();
+
+    printf("Number of HTML tags=%d\n",c);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}

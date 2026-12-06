@@ -1,0 +1,21 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+(http|https|ftp)"://"[a-zA-Z0-9.]+[.][a-zA-Z]+  {printf("Valid URL\n");}
+.+                                           {printf("Invalid URL\n");}
+\n                                           {return 0;}
+%%
+
+int main()
+{
+    printf("Enter URL: ");
+    yylex();
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}

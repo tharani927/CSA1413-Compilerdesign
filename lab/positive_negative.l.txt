@@ -1,0 +1,26 @@
+%{
+#include <stdio.h>
+int p=0,n=0;
+%}
+
+%%
+-[0-9]+    {n++; printf("%s is Negative\n",yytext);}
+[0-9]+     {p++; printf("%s is Positive\n",yytext);}
+\n         {return 0;}
+.          ;
+%%
+
+int main()
+{
+    printf("Enter numbers: ");
+    yylex();
+
+    printf("Positive numbers=%d\n",p);
+    printf("Negative numbers=%d\n",n);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}

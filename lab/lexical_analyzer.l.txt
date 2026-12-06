@@ -1,0 +1,28 @@
+%{
+#include <stdio.h>
+int k=0,i=0;
+%}
+
+%%
+"stdio.h"                 {printf("%s is Library\n",yytext);}
+include|void|main|int|printf {k++; printf("%s is Keyword\n",yytext);}
+[a-zA-Z][a-zA-Z0-9]*      {i++; printf("%s is Identifier\n",yytext);}
+[0-9]+                    {printf("%s is Number\n",yytext);}
+\"[^\"]*\"                {printf("%s is String\n",yytext);}
+.|\n                      ;
+%%
+
+int main()
+{
+    yyin=fopen("sample.c","r");
+    yylex();
+
+    printf("Keywords=%d\n",k);
+    printf("Identifiers=%d\n",i);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}

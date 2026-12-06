@@ -1,0 +1,27 @@
+%{
+#include <stdio.h>
+int c=0;
+%}
+
+%%
+"//".*          {c++;}
+"/*".*"*/"      {c++;}
+.|\n            {ECHO;}
+%%
+
+int main()
+{
+    yyin=fopen("input.c","r");
+    yyout=fopen("output.c","w");
+
+    yylex();
+
+    printf("Number of comments=%d\n",c);
+    fclose(yyout);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}
